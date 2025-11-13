@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EremexDataGridVirtualizingIssue.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mxdg="https://schemas.eremexcontrols.net/avalonia/datagrid"
+        xmlns:visuals="clr-namespace:Eremex.AvaloniaUI.Controls.DataControl.Visuals;assembly=Eremex.Avalonia.Controls"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:views="clr-namespace:EremexDataGridVirtualizingIssue.Views"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="EremexDataGridVirtualizingIssue.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="EremexDataGridVirtualizingIssue">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Window.Resources>
+        <views:DataGridItemTypedDataTemplateFactory x:Key="DataGridItemDataTemplateFactory">
+            <DataTemplate x:Key="String"
+                          x:DataType="visuals:CellData">
+                <TextBox Text="{Binding Value}" />
+            </DataTemplate>
+
+            <DataTemplate x:Key="Integer"
+                          x:DataType="visuals:CellData">
+                <NumericUpDown Value="{Binding Value}" />
+            </DataTemplate>
+
+            <DataTemplate x:Key="Boolean"
+                          x:DataType="visuals:CellData">
+                <ToggleButton IsChecked="{Binding Value}" />
+            </DataTemplate>
+        </views:DataGridItemTypedDataTemplateFactory>
+    </Window.Resources>
+
+    <mxdg:DataGridControl ItemsSource="{Binding Items}">
+        <mxdg:DataGridControl.Columns>
+            <mxdg:GridColumn FieldName="Name"
+                             Header="Name">
+                <mxdg:GridColumn.CellTemplate>
+                    <DataTemplate x:DataType="system:String">
+                        <TextBlock Text="{Binding .}" />
+                    </DataTemplate>
+                </mxdg:GridColumn.CellTemplate>
+            </mxdg:GridColumn>
+
+            <mxdg:GridColumn FieldName="Type"
+                             Header="Type">
+                <mxdg:GridColumn.CellTemplate>
+                    <DataTemplate x:DataType="system:Type">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </mxdg:GridColumn.CellTemplate>
+            </mxdg:GridColumn>
+
+            <mxdg:GridColumn FieldName="Value"
+                             Header="Value"
+                             CellTemplate="{StaticResource DataGridItemDataTemplateFactory}" />
+        </mxdg:DataGridControl.Columns>
+    </mxdg:DataGridControl>
+</Window>

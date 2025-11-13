@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EremexDataGridVirtualizingIssue", "EremexDataGridVirtualizingIssue.csproj", "{16CC66BD-E1B3-4AB1-8EFB-D751B87FF19F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16CC66BD-E1B3-4AB1-8EFB-D751B87FF19F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16CC66BD-E1B3-4AB1-8EFB-D751B87FF19F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16CC66BD-E1B3-4AB1-8EFB-D751B87FF19F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16CC66BD-E1B3-4AB1-8EFB-D751B87FF19F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
